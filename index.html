@@ -7,15 +7,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --verde: #0F7A6B;
-    --verde-claro: #1AAF98;
-    --verde-menta: #E6F5F2;
+    --rojo: #8B1A1A;
+    --rojo-oscuro: #6B1212;
+    --rojo-claro: #A52020;
+    --rojo-suave: #F5ECEC;
     --crema: #FAF7F2;
-    --cafe: #3D2B1F;
-    --cafe-medio: #7A5C4A;
-    --naranja: #E8612A;
-    --gris: #F2EDE8;
-    --sombra: 0 4px 24px rgba(15,122,107,0.10);
+    --cafe: #2A1010;
+    --cafe-medio: #7A4A4A;
+    --dorado: #F0A830;
+    --dorado-claro: #F5C060;
+    --gris: #F0EAEA;
+    --sombra: 0 4px 24px rgba(139,26,26,0.10);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -27,7 +29,7 @@
 
   /* HEADER */
   .header {
-    background: var(--verde);
+    background: var(--rojo);
     padding: 18px 24px 14px;
     display: flex;
     align-items: center;
@@ -37,7 +39,7 @@
     z-index: 100;
   }
   .logo { font-family: 'Playfair Display', serif; font-size: 26px; color: white; letter-spacing: -0.5px; }
-  .logo span { color: #7FD9CE; }
+  .logo span { color: var(--dorado); }
   .header-sub { font-size: 11px; color: rgba(255,255,255,0.7); letter-spacing: 1.5px; text-transform: uppercase; margin-top: 2px; }
   .carrito-btn {
     background: rgba(255,255,255,0.15);
@@ -55,13 +57,13 @@
   }
   .carrito-btn:hover { background: rgba(255,255,255,0.25); }
   .badge {
-    background: var(--naranja);
-    color: white;
+    background: var(--dorado);
+    color: var(--rojo-oscuro);
     border-radius: 50%;
     width: 18px; height: 18px;
     font-size: 11px;
     display: flex; align-items: center; justify-content: center;
-    font-weight: 500;
+    font-weight: 700;
   }
 
   /* PANTALLA */
@@ -103,11 +105,11 @@
     box-shadow: var(--sombra);
     transition: border-color 0.2s, transform 0.15s;
   }
-  .punto-card:hover { border-color: var(--verde-claro); transform: translateY(-2px); }
+  .punto-card:hover { border-color: var(--dorado); transform: translateY(-2px); }
   .punto-icon {
     width: 52px; height: 52px;
     border-radius: 14px;
-    background: var(--verde-menta);
+    background: var(--rojo-suave);
     display: flex; align-items: center; justify-content: center;
     font-size: 24px;
     flex-shrink: 0;
@@ -115,11 +117,11 @@
   .punto-info { flex: 1; }
   .punto-nombre { font-weight: 500; font-size: 15px; color: var(--cafe); }
   .punto-dir { font-size: 12px; color: var(--cafe-medio); margin-top: 2px; }
-  .punto-arrow { color: var(--verde); font-size: 20px; }
+  .punto-arrow { color: var(--rojo); font-size: 20px; }
 
   /* PASO 2 — MENÚ */
   .menu-top {
-    background: var(--verde);
+    background: var(--rojo);
     padding: 14px 20px 18px;
     color: white;
   }
@@ -145,7 +147,7 @@
     border: 2px solid transparent;
     transition: border-color 0.2s;
   }
-  .platillo-card.en-carrito { border-color: var(--verde-claro); }
+  .platillo-card.en-carrito { border-color: var(--dorado); }
 
   .platillo-img {
     width: 90px;
@@ -163,13 +165,13 @@
   .platillo-info { flex: 1; padding: 12px 12px 12px 14px; }
   .platillo-nombre { font-weight: 500; font-size: 14px; color: var(--cafe); line-height: 1.3; }
   .platillo-desc { font-size: 11.5px; color: var(--cafe-medio); margin-top: 3px; }
-  .platillo-precio { font-size: 17px; font-weight: 500; color: var(--verde); margin-top: 5px; }
+  .platillo-precio { font-size: 17px; font-weight: 500; color: var(--rojo); margin-top: 5px; }
 
   .platillo-ctrl { padding: 12px 14px 12px 0; display: flex; flex-direction: column; align-items: center; gap: 6px; }
   .btn-add {
     width: 34px; height: 34px;
     border-radius: 50%;
-    background: var(--verde);
+    background: var(--rojo);
     color: white;
     border: none;
     font-size: 20px;
@@ -177,7 +179,7 @@
     display: flex; align-items: center; justify-content: center;
     transition: background 0.2s, transform 0.1s;
   }
-  .btn-add:hover { background: var(--verde-claro); }
+  .btn-add:hover { background: var(--rojo-claro); }
   .btn-add:active { transform: scale(0.92); }
   .btn-rem {
     width: 28px; height: 28px;
@@ -190,7 +192,7 @@
     display: flex; align-items: center; justify-content: center;
     transition: background 0.2s;
   }
-  .btn-rem:hover { background: #e0d8d0; }
+  .btn-rem:hover { background: #e0d0d0; }
   .cant-label { font-size: 14px; font-weight: 500; color: var(--cafe); min-width: 14px; text-align: center; }
 
   /* BARRA INFERIOR */
@@ -198,7 +200,7 @@
     position: fixed;
     bottom: 0; left: 0; right: 0;
     background: white;
-    border-top: 1px solid #E8E2DA;
+    border-top: 1px solid #E8DADA;
     padding: 12px 20px 16px;
     display: flex;
     align-items: center;
@@ -209,7 +211,7 @@
   .total-mini-label { font-size: 11px; color: var(--cafe-medio); }
   .total-mini-monto { font-size: 20px; font-weight: 500; color: var(--cafe); }
   .btn-pagar {
-    background: var(--verde);
+    background: var(--rojo);
     color: white;
     border: none;
     border-radius: 50px;
@@ -220,7 +222,7 @@
     cursor: pointer;
     transition: background 0.2s, transform 0.1s;
   }
-  .btn-pagar:hover { background: var(--verde-claro); }
+  .btn-pagar:hover { background: var(--rojo-claro); }
   .btn-pagar:active { transform: scale(0.97); }
   .btn-pagar:disabled { background: #ccc; cursor: default; }
 
@@ -234,15 +236,15 @@
     box-shadow: var(--sombra);
     margin-bottom: 16px;
   }
-  .resumen-header { background: var(--verde-menta); padding: 12px 16px; font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--verde); font-weight: 500; }
+  .resumen-header { background: var(--rojo-suave); padding: 12px 16px; font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--rojo); font-weight: 500; }
   .resumen-item { display: flex; justify-content: space-between; align-items: center; padding: 11px 16px; border-bottom: 1px solid var(--gris); font-size: 14px; }
   .resumen-item:last-of-type { border-bottom: none; }
   .resumen-item-nombre { color: var(--cafe); }
   .resumen-item-cant { font-size: 12px; color: var(--cafe-medio); }
-  .resumen-item-precio { font-weight: 500; color: var(--verde); }
-  .resumen-total { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; background: var(--verde); color: white; }
+  .resumen-item-precio { font-weight: 500; color: var(--rojo); }
+  .resumen-total { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; background: var(--rojo); color: white; }
   .resumen-total-label { font-size: 13px; opacity: 0.85; }
-  .resumen-total-monto { font-size: 22px; font-weight: 500; font-family: 'Playfair Display', serif; }
+  .resumen-total-monto { font-size: 22px; font-weight: 500; font-family: 'Playfair Display', serif; color: var(--dorado); }
 
   .clabe-card {
     background: white;
@@ -260,47 +262,49 @@
     width: 100%;
     margin-top: 4px;
     padding: 10px;
-    background: var(--verde-menta);
+    background: var(--rojo-suave);
     border: none;
     border-radius: 8px;
-    color: var(--verde);
+    color: var(--rojo);
     font-size: 13px;
     font-family: 'DM Sans', sans-serif;
     cursor: pointer;
     font-weight: 500;
   }
+  .clabe-copy:hover { background: #ecd8d8; }
 
   .btn-confirmar {
     width: 100%;
-    background: var(--naranja);
-    color: white;
+    background: var(--dorado);
+    color: var(--rojo-oscuro);
     border: none;
     border-radius: 50px;
     padding: 16px;
     font-size: 16px;
     font-family: 'DM Sans', sans-serif;
-    font-weight: 500;
+    font-weight: 700;
     cursor: pointer;
     transition: background 0.2s;
     margin-top: 4px;
   }
-  .btn-confirmar:hover { background: #d4541f; }
+  .btn-confirmar:hover { background: var(--dorado-claro); }
 
-  /* PASO 4 — CÓDIGO DE BARRAS */
+  /* PASO 4 — TICKET */
   .ticket-wrap { padding: 20px 20px 40px; }
   .ticket {
     background: white;
     border-radius: 20px;
     overflow: hidden;
-    box-shadow: 0 8px 40px rgba(15,122,107,0.15);
+    box-shadow: 0 8px 40px rgba(139,26,26,0.15);
   }
   .ticket-header {
-    background: var(--verde);
+    background: var(--rojo);
     padding: 20px;
     text-align: center;
     color: white;
   }
   .ticket-header .logo-t { font-family: 'Playfair Display', serif; font-size: 28px; }
+  .ticket-header .logo-t span { color: var(--dorado); }
   .ticket-header .sub-t { font-size: 12px; opacity: 0.75; letter-spacing: 1.5px; text-transform: uppercase; margin-top: 4px; }
   .ticket-ok { font-size: 42px; margin: 12px 0 4px; }
   .ticket-ok-txt { font-size: 15px; font-weight: 500; }
@@ -308,16 +312,16 @@
   .ticket-body { padding: 20px; }
   .ticket-punto { text-align: center; font-size: 12px; color: var(--cafe-medio); margin-bottom: 16px; letter-spacing: 1px; text-transform: uppercase; }
 
-  .ticket-items { border-top: 1px dashed #D5CFC7; border-bottom: 1px dashed #D5CFC7; padding: 12px 0; margin-bottom: 16px; }
+  .ticket-items { border-top: 1px dashed #D5C5C5; border-bottom: 1px dashed #D5C5C5; padding: 12px 0; margin-bottom: 16px; }
   .t-item { display: flex; justify-content: space-between; font-size: 13px; padding: 4px 0; color: var(--cafe); }
   .t-item-precio { font-weight: 500; }
-  .t-total { display: flex; justify-content: space-between; font-size: 17px; font-weight: 500; color: var(--verde); margin-bottom: 20px; }
+  .t-total { display: flex; justify-content: space-between; font-size: 17px; font-weight: 500; color: var(--rojo); margin-bottom: 20px; }
 
   .barcode-wrap { text-align: center; padding: 12px 0 4px; }
   .barcode-lbl { font-size: 11px; color: var(--cafe-medio); margin-bottom: 8px; letter-spacing: 1px; text-transform: uppercase; }
   canvas#barcodeCanvas { display: block; margin: 0 auto; }
   .folio-txt { font-family: monospace; font-size: 13px; color: var(--cafe-medio); margin-top: 8px; letter-spacing: 2px; }
-  .ticket-inst { background: var(--verde-menta); margin: 16px -20px -20px; padding: 14px 20px; font-size: 12.5px; color: var(--verde); text-align: center; line-height: 1.5; }
+  .ticket-inst { background: var(--rojo-suave); margin: 16px -20px -20px; padding: 14px 20px; font-size: 12.5px; color: var(--rojo); text-align: center; line-height: 1.5; }
 
   .btn-nuevo {
     display: block;
@@ -333,6 +337,7 @@
     cursor: pointer;
     text-align: center;
   }
+  .btn-nuevo:hover { background: #3a1818; }
 
   .volver-btn {
     background: none;
@@ -398,6 +403,7 @@
 <!-- PASO 2: MENÚ -->
 <div class="pantalla" id="paso2">
   <div class="menu-top">
+    <button class="volver-btn" onclick="mostrar('paso1')" style="margin-bottom:8px">‹ Volver</button>
     <div class="menu-top-punto" id="puntoLabel">—</div>
     <h2>Menú del día</h2>
   </div>
@@ -413,7 +419,7 @@
 
 <!-- PASO 3: PAGO -->
 <div class="pantalla" id="paso3">
-  <div style="background:var(--verde);padding:14px 20px 18px;color:white;display:flex;align-items:center;gap:12px;">
+  <div style="background:var(--rojo);padding:14px 20px 18px;color:white;display:flex;align-items:center;gap:12px;">
     <button class="volver-btn" onclick="mostrar('paso2')">‹ Volver</button>
     <div>
       <div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;opacity:0.75;">Paso final</div>
@@ -446,7 +452,7 @@
         </div>
         <div class="clabe-row">
           <div class="clabe-lbl">Monto exacto</div>
-          <div class="clabe-val" id="clabeTotal" style="color:var(--verde);font-size:18px;">$0 MXN</div>
+          <div class="clabe-val" id="clabeTotal" style="color:var(--rojo);font-size:18px;">$0 MXN</div>
         </div>
         <button class="clabe-copy" onclick="copiarClabe()">📋 Copiar CLABE</button>
       </div>
@@ -460,7 +466,7 @@
   <div class="ticket-wrap">
     <div class="ticket">
       <div class="ticket-header">
-        <div class="logo-t">BeKook</div>
+        <div class="logo-t">Be<span style="color:var(--dorado)">Kook</span></div>
         <div class="sub-t">Comprobante de pago</div>
         <div class="ticket-ok">✅</div>
         <div class="ticket-ok-txt">¡Transferencia registrada!</div>
@@ -526,7 +532,10 @@ function renderMenu() {
       </div>
       <div class="platillo-ctrl">
         <button class="btn-add" onclick="agregar(${pl.id})">+</button>
-        ${cant > 0 ? `<span class="cant-label" id="cant-${pl.id}">${cant}</span><button class="btn-rem" onclick="quitar(${pl.id})">−</button>` : `<span class="cant-label" id="cant-${pl.id}" style="visibility:hidden">0</span><button class="btn-rem" onclick="quitar(${pl.id})" style="visibility:hidden">−</button>`}
+        ${cant > 0
+          ? `<span class="cant-label" id="cant-${pl.id}">${cant}</span><button class="btn-rem" onclick="quitar(${pl.id})">−</button>`
+          : `<span class="cant-label" id="cant-${pl.id}" style="visibility:hidden">0</span><button class="btn-rem" onclick="quitar(${pl.id})" style="visibility:hidden">−</button>`
+        }
       </div>`;
     lista.appendChild(div);
   });
@@ -619,7 +628,6 @@ function dibujarBarcode(folio, total) {
   ctx.fillStyle = 'white';
   ctx.fillRect(0, 0, W, H);
 
-  // Encode the folio + total as a Code-128 style visual barcode
   const data = folio + '-' + total;
   const bars = [];
   for (let i = 0; i < data.length; i++) {
@@ -628,14 +636,13 @@ function dibujarBarcode(folio, total) {
       bars.push((code >> b) & 1);
     }
   }
-  // Add quiet zones + start/stop
   const allBars = [0,0,0,0,0,0,0,0,0,0, ...bars, 1,1,0,1,1,1,0,1, 0,0,0,0,0,0,0,0,0,0];
   const barW = Math.floor(W / allBars.length);
   const startX = Math.floor((W - barW * allBars.length) / 2);
 
   allBars.forEach((b, i) => {
     if (b) {
-      ctx.fillStyle = '#1A1A1A';
+      ctx.fillStyle = '#2A1010';
       ctx.fillRect(startX + i * barW, 4, Math.max(1, barW - 0.5), H - 20);
     }
   });
