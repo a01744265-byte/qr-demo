@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BeKook — Pago Rápido</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde: #0F7A6B;
+    --verde-claro: #1AAF98;
+    --verde-menta: #E6F5F2;
+    --crema: #FAF7F2;
+    --cafe: #3D2B1F;
+    --cafe-medio: #7A5C4A;
+    --naranja: #E8612A;
+    --gris: #F2EDE8;
+    --sombra: 0 4px 24px rgba(15,122,107,0.10);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--crema);
+    min-height: 100vh;
+    color: var(--cafe);
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--verde);
+    padding: 18px 24px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo { font-family: 'Playfair Display', serif; font-size: 26px; color: white; letter-spacing: -0.5px; }
+  .logo span { color: #7FD9CE; }
+  .header-sub { font-size: 11px; color: rgba(255,255,255,0.7); letter-spacing: 1.5px; text-transform: uppercase; margin-top: 2px; }
+  .carrito-btn {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 50px;
+    padding: 7px 16px;
+    color: white;
+    font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.2s;
+  }
+  .carrito-btn:hover { background: rgba(255,255,255,0.25); }
+  .badge {
+    background: var(--naranja);
+    color: white;
+    border-radius: 50%;
+    width: 18px; height: 18px;
+    font-size: 11px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 500;
+  }
+
+  /* PANTALLA */
+  .pantalla { display: none; animation: fadeUp 0.35s ease; }
+  .pantalla.activa { display: block; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* PASO 1 — SELECCIÓN DE PUNTO */
+  .hero-punto {
+    padding: 36px 24px 20px;
+    text-align: center;
+  }
+  .hero-punto h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    color: var(--cafe);
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+  .hero-punto p { font-size: 14px; color: var(--cafe-medio); }
+  .puntos-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px 20px 32px;
+  }
+  .punto-card {
+    background: white;
+    border-radius: 16px;
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    box-shadow: var(--sombra);
+    transition: border-color 0.2s, transform 0.15s;
+  }
+  .punto-card:hover { border-color: var(--verde-claro); transform: translateY(-2px); }
+  .punto-icon {
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    background: var(--verde-menta);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+  .punto-info { flex: 1; }
+  .punto-nombre { font-weight: 500; font-size: 15px; color: var(--cafe); }
+  .punto-dir { font-size: 12px; color: var(--cafe-medio); margin-top: 2px; }
+  .punto-arrow { color: var(--verde); font-size: 20px; }
+
+  /* PASO 2 — MENÚ */
+  .menu-top {
+    background: var(--verde);
+    padding: 14px 20px 18px;
+    color: white;
+  }
+  .menu-top-punto {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    opacity: 0.75;
+    margin-bottom: 4px;
+  }
+  .menu-top h2 { font-family: 'Playfair Display', serif; font-size: 22px; }
+
+  .menu-lista { padding: 16px 16px 100px; display: flex; flex-direction: column; gap: 12px; }
+
+  .platillo-card {
+    background: white;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    overflow: hidden;
+    box-shadow: var(--sombra);
+    border: 2px solid transparent;
+    transition: border-color 0.2s;
+  }
+  .platillo-card.en-carrito { border-color: var(--verde-claro); }
+
+  .platillo-img {
+    width: 90px;
+    height: 90px;
+    object-fit: cover;
+    flex-shrink: 0;
+    background: var(--gris);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+  }
+  .platillo-img img { width: 100%; height: 100%; object-fit: cover; }
+
+  .platillo-info { flex: 1; padding: 12px 12px 12px 14px; }
+  .platillo-nombre { font-weight: 500; font-size: 14px; color: var(--cafe); line-height: 1.3; }
+  .platillo-desc { font-size: 11.5px; color: var(--cafe-medio); margin-top: 3px; }
+  .platillo-precio { font-size: 17px; font-weight: 500; color: var(--verde); margin-top: 5px; }
+
+  .platillo-ctrl { padding: 12px 14px 12px 0; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .btn-add {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    background: var(--verde);
+    color: white;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s, transform 0.1s;
+  }
+  .btn-add:hover { background: var(--verde-claro); }
+  .btn-add:active { transform: scale(0.92); }
+  .btn-rem {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--gris);
+    color: var(--cafe-medio);
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s;
+  }
+  .btn-rem:hover { background: #e0d8d0; }
+  .cant-label { font-size: 14px; font-weight: 500; color: var(--cafe); min-width: 14px; text-align: center; }
+
+  /* BARRA INFERIOR */
+  .barra-inferior {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: white;
+    border-top: 1px solid #E8E2DA;
+    padding: 12px 20px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    z-index: 50;
+  }
+  .total-mini { flex: 1; }
+  .total-mini-label { font-size: 11px; color: var(--cafe-medio); }
+  .total-mini-monto { font-size: 20px; font-weight: 500; color: var(--cafe); }
+  .btn-pagar {
+    background: var(--verde);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 14px 28px;
+    font-size: 15px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+  }
+  .btn-pagar:hover { background: var(--verde-claro); }
+  .btn-pagar:active { transform: scale(0.97); }
+  .btn-pagar:disabled { background: #ccc; cursor: default; }
+
+  /* PASO 3 — RESUMEN + PAGO */
+  .pago-section { padding: 20px 20px 120px; }
+  .pago-section h2 { font-family: 'Playfair Display', serif; font-size: 22px; margin-bottom: 16px; color: var(--cafe); }
+  .resumen-card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--sombra);
+    margin-bottom: 16px;
+  }
+  .resumen-header { background: var(--verde-menta); padding: 12px 16px; font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--verde); font-weight: 500; }
+  .resumen-item { display: flex; justify-content: space-between; align-items: center; padding: 11px 16px; border-bottom: 1px solid var(--gris); font-size: 14px; }
+  .resumen-item:last-of-type { border-bottom: none; }
+  .resumen-item-nombre { color: var(--cafe); }
+  .resumen-item-cant { font-size: 12px; color: var(--cafe-medio); }
+  .resumen-item-precio { font-weight: 500; color: var(--verde); }
+  .resumen-total { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; background: var(--verde); color: white; }
+  .resumen-total-label { font-size: 13px; opacity: 0.85; }
+  .resumen-total-monto { font-size: 22px; font-weight: 500; font-family: 'Playfair Display', serif; }
+
+  .clabe-card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--sombra);
+    margin-bottom: 16px;
+  }
+  .clabe-header { background: var(--cafe); color: white; padding: 12px 16px; font-size: 13px; font-weight: 500; display: flex; align-items: center; gap: 8px; }
+  .clabe-body { padding: 14px 16px; }
+  .clabe-row { margin-bottom: 10px; }
+  .clabe-lbl { font-size: 10.5px; text-transform: uppercase; letter-spacing: 1px; color: var(--cafe-medio); }
+  .clabe-val { font-size: 15px; font-weight: 500; color: var(--cafe); font-family: monospace; letter-spacing: 0.5px; margin-top: 2px; }
+  .clabe-copy {
+    width: 100%;
+    margin-top: 4px;
+    padding: 10px;
+    background: var(--verde-menta);
+    border: none;
+    border-radius: 8px;
+    color: var(--verde);
+    font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    font-weight: 500;
+  }
+
+  .btn-confirmar {
+    width: 100%;
+    background: var(--naranja);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 16px;
+    font-size: 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-top: 4px;
+  }
+  .btn-confirmar:hover { background: #d4541f; }
+
+  /* PASO 4 — CÓDIGO DE BARRAS */
+  .ticket-wrap { padding: 20px 20px 40px; }
+  .ticket {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 40px rgba(15,122,107,0.15);
+  }
+  .ticket-header {
+    background: var(--verde);
+    padding: 20px;
+    text-align: center;
+    color: white;
+  }
+  .ticket-header .logo-t { font-family: 'Playfair Display', serif; font-size: 28px; }
+  .ticket-header .sub-t { font-size: 12px; opacity: 0.75; letter-spacing: 1.5px; text-transform: uppercase; margin-top: 4px; }
+  .ticket-ok { font-size: 42px; margin: 12px 0 4px; }
+  .ticket-ok-txt { font-size: 15px; font-weight: 500; }
+
+  .ticket-body { padding: 20px; }
+  .ticket-punto { text-align: center; font-size: 12px; color: var(--cafe-medio); margin-bottom: 16px; letter-spacing: 1px; text-transform: uppercase; }
+
+  .ticket-items { border-top: 1px dashed #D5CFC7; border-bottom: 1px dashed #D5CFC7; padding: 12px 0; margin-bottom: 16px; }
+  .t-item { display: flex; justify-content: space-between; font-size: 13px; padding: 4px 0; color: var(--cafe); }
+  .t-item-precio { font-weight: 500; }
+  .t-total { display: flex; justify-content: space-between; font-size: 17px; font-weight: 500; color: var(--verde); margin-bottom: 20px; }
+
+  .barcode-wrap { text-align: center; padding: 12px 0 4px; }
+  .barcode-lbl { font-size: 11px; color: var(--cafe-medio); margin-bottom: 8px; letter-spacing: 1px; text-transform: uppercase; }
+  canvas#barcodeCanvas { display: block; margin: 0 auto; }
+  .folio-txt { font-family: monospace; font-size: 13px; color: var(--cafe-medio); margin-top: 8px; letter-spacing: 2px; }
+  .ticket-inst { background: var(--verde-menta); margin: 16px -20px -20px; padding: 14px 20px; font-size: 12.5px; color: var(--verde); text-align: center; line-height: 1.5; }
+
+  .btn-nuevo {
+    display: block;
+    width: calc(100% - 40px);
+    margin: 20px auto 0;
+    background: var(--cafe);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 14px;
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    text-align: center;
+  }
+
+  .volver-btn {
+    background: none;
+    border: none;
+    color: rgba(255,255,255,0.8);
+    font-size: 13px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0;
+  }
+  .volver-btn:hover { color: white; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div>
+    <div class="logo">Be<span>Kook</span></div>
+    <div class="header-sub">Pago rápido sin filas</div>
+  </div>
+  <button class="carrito-btn" onclick="irACarrito()" id="carritoBtn" style="display:none">
+    🛒 Ver carrito <span class="badge" id="carritoCount">0</span>
+  </button>
+</div>
+
+<!-- PASO 1: PUNTO -->
+<div class="pantalla activa" id="paso1">
+  <div class="hero-punto">
+    <h1>¿En qué punto<br>estás hoy?</h1>
+    <p>Selecciona tu ubicación para continuar</p>
+  </div>
+  <div class="puntos-grid">
+    <div class="punto-card" onclick="elegirPunto('Ciudad Universitaria')">
+      <div class="punto-icon">🎓</div>
+      <div class="punto-info">
+        <div class="punto-nombre">Ciudad Universitaria</div>
+        <div class="punto-dir">UAS — Culiacán</div>
+      </div>
+      <div class="punto-arrow">›</div>
+    </div>
+    <div class="punto-card" onclick="elegirPunto('Corporativos Coppel Los Álamos')">
+      <div class="punto-icon">🏢</div>
+      <div class="punto-info">
+        <div class="punto-nombre">Corporativos Coppel Los Álamos</div>
+        <div class="punto-dir">Los Álamos — Culiacán</div>
+      </div>
+      <div class="punto-arrow">›</div>
+    </div>
+    <div class="punto-card" onclick="elegirPunto('Unidad de Servicios Estatales')">
+      <div class="punto-icon">🏛️</div>
+      <div class="punto-info">
+        <div class="punto-nombre">Unidad de Servicios Estatales</div>
+        <div class="punto-dir">Centro — Culiacán</div>
+      </div>
+      <div class="punto-arrow">›</div>
+    </div>
+  </div>
+</div>
+
+<!-- PASO 2: MENÚ -->
+<div class="pantalla" id="paso2">
+  <div class="menu-top">
+    <div class="menu-top-punto" id="puntoLabel">—</div>
+    <h2>Menú del día</h2>
+  </div>
+  <div class="menu-lista" id="menuLista"></div>
+  <div class="barra-inferior" id="barraInferior" style="display:none">
+    <div class="total-mini">
+      <div class="total-mini-label">Total</div>
+      <div class="total-mini-monto" id="totalMini">$0</div>
+    </div>
+    <button class="btn-pagar" onclick="irAPago()">Ver resumen y pagar →</button>
+  </div>
+</div>
+
+<!-- PASO 3: PAGO -->
+<div class="pantalla" id="paso3">
+  <div style="background:var(--verde);padding:14px 20px 18px;color:white;display:flex;align-items:center;gap:12px;">
+    <button class="volver-btn" onclick="mostrar('paso2')">‹ Volver</button>
+    <div>
+      <div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;opacity:0.75;">Paso final</div>
+      <div style="font-family:'Playfair Display',serif;font-size:20px;">Resumen y pago</div>
+    </div>
+  </div>
+  <div class="pago-section">
+    <div class="resumen-card">
+      <div class="resumen-header">Tu pedido</div>
+      <div id="resumenItems"></div>
+      <div class="resumen-total">
+        <span class="resumen-total-label">Total a pagar</span>
+        <span class="resumen-total-monto" id="resumenTotal">$0</span>
+      </div>
+    </div>
+    <div class="clabe-card">
+      <div class="clabe-header">🏦 Transferencia SPEI</div>
+      <div class="clabe-body">
+        <div class="clabe-row">
+          <div class="clabe-lbl">Banco</div>
+          <div class="clabe-val">BBVA México</div>
+        </div>
+        <div class="clabe-row">
+          <div class="clabe-lbl">Titular</div>
+          <div class="clabe-val">BeKook Culiacán</div>
+        </div>
+        <div class="clabe-row">
+          <div class="clabe-lbl">CLABE interbancaria</div>
+          <div class="clabe-val" id="clabeVal">012 910 0123456789 01</div>
+        </div>
+        <div class="clabe-row">
+          <div class="clabe-lbl">Monto exacto</div>
+          <div class="clabe-val" id="clabeTotal" style="color:var(--verde);font-size:18px;">$0 MXN</div>
+        </div>
+        <button class="clabe-copy" onclick="copiarClabe()">📋 Copiar CLABE</button>
+      </div>
+    </div>
+    <button class="btn-confirmar" onclick="generarTicket()">✅ Ya realicé la transferencia</button>
+  </div>
+</div>
+
+<!-- PASO 4: TICKET / CÓDIGO DE BARRAS -->
+<div class="pantalla" id="paso4">
+  <div class="ticket-wrap">
+    <div class="ticket">
+      <div class="ticket-header">
+        <div class="logo-t">BeKook</div>
+        <div class="sub-t">Comprobante de pago</div>
+        <div class="ticket-ok">✅</div>
+        <div class="ticket-ok-txt">¡Transferencia registrada!</div>
+      </div>
+      <div class="ticket-body">
+        <div class="ticket-punto" id="ticketPunto">—</div>
+        <div class="ticket-items" id="ticketItems"></div>
+        <div class="t-total">
+          <span>Total pagado</span>
+          <span id="ticketTotal">$0</span>
+        </div>
+        <div class="barcode-wrap">
+          <div class="barcode-lbl">Código de recogida — escanear al retirar</div>
+          <canvas id="barcodeCanvas" width="280" height="80"></canvas>
+          <div class="folio-txt" id="folioTxt">—</div>
+        </div>
+        <div class="ticket-inst">
+          Muestra este código al personal de BeKook<br>al momento de recoger tu pedido 🍽️
+        </div>
+      </div>
+    </div>
+    <button class="btn-nuevo" onclick="reiniciar()">← Hacer otro pedido</button>
+  </div>
+</div>
+
+<script>
+const MENU = [
+  { id:1, nombre:'Pollo en salsa verde', desc:'Con arroz rojo y frijoles de olla', precio:75, emoji:'🍗' },
+  { id:2, nombre:'Bistec encebollado', desc:'Con frijoles charros y tortillas de harina', precio:85, emoji:'🥩' },
+  { id:3, nombre:'Pozole rojo de pollo', desc:'Tostadas, cebolla, orégano y limón', precio:70, emoji:'🌽' },
+  { id:4, nombre:'Pescado zarandeado', desc:'Con ensalada de col y limón', precio:90, emoji:'🐟' },
+  { id:5, nombre:'Enchiladas verdes', desc:'Con crema, queso y pollo deshebrado', precio:70, emoji:'🫓' },
+  { id:6, nombre:'Caldo de res', desc:'Con verduras de temporada y tortillas', precio:70, emoji:'🍲' },
+  { id:7, nombre:'Tacos de tinga (3 pzas)', desc:'Pollo deshebrado, cebolla y chipotle', precio:80, emoji:'🌮' },
+  { id:8, nombre:'Chile relleno con caldillo', desc:'Queso Oaxaca, caldillo de jitomate', precio:80, emoji:'🌶️' },
+];
+
+let punto = '';
+let carrito = {};
+
+function elegirPunto(p) {
+  punto = p;
+  document.getElementById('puntoLabel').textContent = p;
+  renderMenu();
+  mostrar('paso2');
+  document.getElementById('carritoBtn').style.display = 'flex';
+}
+
+function renderMenu() {
+  const lista = document.getElementById('menuLista');
+  lista.innerHTML = '';
+  MENU.forEach(pl => {
+    const cant = carrito[pl.id] || 0;
+    const div = document.createElement('div');
+    div.className = 'platillo-card' + (cant > 0 ? ' en-carrito' : '');
+    div.id = 'card-' + pl.id;
+    div.innerHTML = `
+      <div class="platillo-img">${pl.emoji}</div>
+      <div class="platillo-info">
+        <div class="platillo-nombre">${pl.nombre}</div>
+        <div class="platillo-desc">${pl.desc}</div>
+        <div class="platillo-precio">$${pl.precio} MXN</div>
+      </div>
+      <div class="platillo-ctrl">
+        <button class="btn-add" onclick="agregar(${pl.id})">+</button>
+        ${cant > 0 ? `<span class="cant-label" id="cant-${pl.id}">${cant}</span><button class="btn-rem" onclick="quitar(${pl.id})">−</button>` : `<span class="cant-label" id="cant-${pl.id}" style="visibility:hidden">0</span><button class="btn-rem" onclick="quitar(${pl.id})" style="visibility:hidden">−</button>`}
+      </div>`;
+    lista.appendChild(div);
+  });
+}
+
+function agregar(id) {
+  carrito[id] = (carrito[id] || 0) + 1;
+  actualizarUI(id);
+}
+function quitar(id) {
+  if (!carrito[id]) return;
+  carrito[id]--;
+  if (carrito[id] === 0) delete carrito[id];
+  actualizarUI(id);
+}
+
+function actualizarUI(id) {
+  renderMenu();
+  const total = calcTotal();
+  document.getElementById('totalMini').textContent = '$' + total;
+  const barra = document.getElementById('barraInferior');
+  barra.style.display = total > 0 ? 'flex' : 'none';
+  const count = Object.values(carrito).reduce((a, b) => a + b, 0);
+  document.getElementById('carritoCount').textContent = count;
+}
+
+function calcTotal() {
+  return MENU.reduce((sum, pl) => sum + (carrito[pl.id] || 0) * pl.precio, 0);
+}
+
+function irACarrito() { if (calcTotal() > 0) irAPago(); }
+
+function irAPago() {
+  const items = document.getElementById('resumenItems');
+  items.innerHTML = '';
+  let total = 0;
+  MENU.forEach(pl => {
+    if (!carrito[pl.id]) return;
+    const subtotal = carrito[pl.id] * pl.precio;
+    total += subtotal;
+    items.innerHTML += `
+      <div class="resumen-item">
+        <div>
+          <div class="resumen-item-nombre">${pl.emoji} ${pl.nombre}</div>
+          <div class="resumen-item-cant">×${carrito[pl.id]}</div>
+        </div>
+        <div class="resumen-item-precio">$${subtotal}</div>
+      </div>`;
+  });
+  document.getElementById('resumenTotal').textContent = '$' + total + ' MXN';
+  document.getElementById('clabeTotal').textContent = '$' + total + ' MXN';
+  mostrar('paso3');
+}
+
+function copiarClabe() {
+  navigator.clipboard.writeText('012910012345678901').then(() => {
+    const btn = document.querySelector('.clabe-copy');
+    btn.textContent = '✅ CLABE copiada';
+    setTimeout(() => btn.textContent = '📋 Copiar CLABE', 2000);
+  });
+}
+
+function generarTicket() {
+  const total = calcTotal();
+  const folio = 'BK' + Date.now().toString().slice(-7);
+  document.getElementById('ticketPunto').textContent = '📍 ' + punto;
+
+  const tItems = document.getElementById('ticketItems');
+  tItems.innerHTML = '';
+  MENU.forEach(pl => {
+    if (!carrito[pl.id]) return;
+    tItems.innerHTML += `
+      <div class="t-item">
+        <span>${pl.emoji} ${pl.nombre} ×${carrito[pl.id]}</span>
+        <span class="t-item-precio">$${carrito[pl.id] * pl.precio}</span>
+      </div>`;
+  });
+  document.getElementById('ticketTotal').textContent = '$' + total + ' MXN';
+  document.getElementById('folioTxt').textContent = folio;
+
+  mostrar('paso4');
+  setTimeout(() => dibujarBarcode(folio, total), 150);
+}
+
+function dibujarBarcode(folio, total) {
+  const canvas = document.getElementById('barcodeCanvas');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = 'white';
+  ctx.fillRect(0, 0, W, H);
+
+  // Encode the folio + total as a Code-128 style visual barcode
+  const data = folio + '-' + total;
+  const bars = [];
+  for (let i = 0; i < data.length; i++) {
+    const code = data.charCodeAt(i);
+    for (let b = 7; b >= 0; b--) {
+      bars.push((code >> b) & 1);
+    }
+  }
+  // Add quiet zones + start/stop
+  const allBars = [0,0,0,0,0,0,0,0,0,0, ...bars, 1,1,0,1,1,1,0,1, 0,0,0,0,0,0,0,0,0,0];
+  const barW = Math.floor(W / allBars.length);
+  const startX = Math.floor((W - barW * allBars.length) / 2);
+
+  allBars.forEach((b, i) => {
+    if (b) {
+      ctx.fillStyle = '#1A1A1A';
+      ctx.fillRect(startX + i * barW, 4, Math.max(1, barW - 0.5), H - 20);
+    }
+  });
+}
+
+function reiniciar() {
+  carrito = {};
+  punto = '';
+  document.getElementById('carritoBtn').style.display = 'none';
+  mostrar('paso1');
+}
+
+function mostrar(id) {
+  document.querySelectorAll('.pantalla').forEach(p => p.classList.remove('activa'));
+  document.getElementById(id).classList.add('activa');
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>
